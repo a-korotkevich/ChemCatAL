@@ -17,8 +17,8 @@ Requires [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automaticall
 ### 1. Set up the environment
 
 ```sh
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/a-korotkevich/ChemCatAL.git
+cd ChemCatAL
 uv sync
 ```
 
