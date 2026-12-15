@@ -11,7 +11,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 
 import numpy as np
@@ -82,10 +81,6 @@ def _file_hash(path: str) -> str:
     return digest.hexdigest()
 
 
-def _slug(value: object) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip(".-") or "none"
-
-
 def _experiment(config: dict, k: int | None, input_hashes: dict) -> tuple[str, str]:
     # Scheduling and seed lists do not change the scientific experiment.
     identity = copy.deepcopy(config)
@@ -98,17 +93,29 @@ def _experiment(config: dict, k: int | None, input_hashes: dict) -> tuple[str, s
     identity["input_sha256"] = input_hashes
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":"),
                                       allow_nan=False).encode()).hexdigest()
-    strategy, init, campaign = config["strategy"], config["initialization"], config["campaign"]
-    parts = [Path(config["data"]["dataset"]).stem, strategy["kind"]]
-    if strategy["kind"] == "surrogate":
-        parts += [strategy["model"], strategy["acquisition"]]
-    parts += [f"range-{campaign['bounds'][0]}-{campaign['bounds'][1]}",
-              f"init-{init['method']}-{init['size']}", f"batch-{campaign['batch_size']}"]
-    if k is not None:
-        parts.append(f"k-{k}")
-    # Limit the descriptive portion so filenames remain below filesystem limits.
-    name = "_".join(_slug(part)[:40] for part in parts)[:150] + "_" + digest[:20]
-    return name, digest
+    # Keep both the directory and the filename prefix short. Full settings and
+    # the complete fingerprint are recorded in each run's metadata.
+    return f"exp_{digest[:20]}", digest
+
+
+def _validate_output_paths(output_root: Path, tasks: list[tuple], *, windows: bool) -> None:
+    """Reject paths exceeding the conservative Windows MAX_PATH limit before running."""
+    if not windows:
+        return
+    # This is the longest filename save_results writes, including a UUID.
+    for _, seed, _, name, _, _, _ in tasks:
+        filename = f"{name}_sampled_global_indices_{'0' * 36}.json"
+        for folder in (f"seed_{seed}", "all"):
+            path = output_root / name / folder / filename
+            # Windows counts UTF-16 code units, including a terminating NUL.
+            length = len(str(path).encode("utf-16-le")) // 2
+            if length > 259:
+                raise ValueError(
+                    f"Campaign output path is {length} UTF-16 characters, exceeding "
+                    f"the conservative Windows limit of 259: {path}. "
+                    "Set execution.output_root to a shorter absolute path, such as "
+                    "C:/results, and rerun the campaign."
+                )
 
 
 def _model(config: dict, seed: int, previous_kernel):
@@ -314,6 +321,7 @@ def run_campaigns(config: dict) -> list[dict]:
         name, fingerprint = _experiment(config, k, input_hashes)
         for seed in campaign["seeds"]:
             tasks.append((config, seed, k, name, fingerprint, input_hashes, len(tasks)))
+    _validate_output_paths(Path(execution["output_root"]), tasks, windows=os.name == "nt")
     if execution["n_jobs"] == 1:
         results = [_run_one(*task) for task in tasks]
     else:

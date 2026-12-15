@@ -192,9 +192,10 @@ warning; the campaign stops when the pool is exhausted.
 
 ## 7. Campaign output files
 
-For each experiment the folder name encodes dataset, strategy, bounds,
-initialization, batch size, k and a short hash of the full configuration, so
-different settings never share a folder:
+Each experiment folder has a short name derived from a fingerprint of the
+resolved settings and input hashes. The per-run metadata contains the full
+configuration, input hashes, and fingerprint. Existing results with older,
+longer names can still be read; new runs are written to the shorter folder.
 
 ```
 results/campaigns/<experiment_name>/
@@ -271,4 +272,7 @@ no hits yet contributes 0. Higher means the hits found are more diverse.
 - *Fingerprint missing for some SMILES*: regenerate fingerprints from the same
   CSV and column that the campaign uses.
 - *Slow or memory heavy*: lower `n_jobs`; Gaussian-process runs are the most expensive.
+- *Windows output path too long*: set `execution.output_root` to a shorter absolute
+  path, such as `C:/results`. Before running, the campaign enforces a conservative
+  259 UTF-16 code-unit path limit even on systems with long-path support enabled.
 - *Different environment name/location*: `UV_PROJECT_ENVIRONMENT=<dir> uv sync`, and use the same variable with `uv run`.

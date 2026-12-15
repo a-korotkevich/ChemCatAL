@@ -54,9 +54,11 @@ uv run python campaign_cli.py --config examples/surfpro_ridge.toml --validate-on
 uv run python campaign_cli.py --config examples/surfpro_ridge.toml
 ```
 
-Results are written to `results/campaigns/<experiment_name>/`. Each experiment
-folder contains one `seed_<n>/` folder per seed and an `all/` folder with copies
-of every seed's files. Statistics below are computed from `all/`.
+Results are written to `results/campaigns/<experiment_name>/`, where the short
+experiment name is based on a configuration fingerprint. Each experiment folder
+contains one `seed_<n>/` folder per seed and an `all/` folder with copies of
+every seed's files. The metadata JSON records the configuration and input hashes.
+Statistics below are computed from `all/`. Older result folders remain readable.
 
 ### 4. Cumulative hits
 
