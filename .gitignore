@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Campaign outputs (regenerate with campaign_cli.py)
+results/
+
+# Fingerprints / representations (regenerate with ecfp.py)
+representations/

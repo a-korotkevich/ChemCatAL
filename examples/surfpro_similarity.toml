@@ -1,0 +1,23 @@
+[data]
+dataset = "../data/processed/SurfPro_processed.csv"
+features = "../representations/SurfPro_processed_count_ecfp_r3_n2048.json"
+id_col = "SMILES_canonical"
+smiles_col = "SMILES_canonical"
+target_col = "pCMC"
+
+[campaign]
+bounds = [2.0, 4.0]
+n_iter = 10
+batch_size = 1
+seeds = [0, 1]
+
+[initialization]
+method = "random"
+size = 8
+
+[strategy]
+kind = "similarity"
+k_sim = [1, 5]
+
+[execution]
+output_root = "../results/campaigns"

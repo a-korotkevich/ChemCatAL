@@ -1,0 +1,22 @@
+[project]
+name = "al-hit-discovery"
+version = "0.1.0"
+description = "Offline active-learning campaigns for hit discovery on molecular datasets, with cumulative-hit and Vendi-score statistics."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "joblib>=1.4",
+    "numpy>=2.4.3",
+    "pandas>=3.0.1",
+    "pymoo>=0.6.1.6",
+    "rdkit>=2026.3.2",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "threadpoolctl>=3.0",
+    "tqdm>=4.67.3",
+    "vendi-score>=0.0.3",
+]
+
+[tool.uv]
+# The code is a set of top-level scripts, not an installable package.
+package = false

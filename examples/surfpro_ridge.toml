@@ -1,0 +1,30 @@
+[data]
+dataset = "../data/processed/SurfPro_processed.csv"
+features = "../representations/SurfPro_processed_count_ecfp_r3_n2048.json"
+id_col = "SMILES_canonical"
+smiles_col = "SMILES_canonical"
+target_col = "pCMC"
+
+[campaign]
+bounds = [5.0, 7.0]
+n_iter = 500
+batch_size = 1
+seeds = [2, 6, 10, 14, 16, 20, 24, 28, 32, 36]
+
+[initialization]
+method = "random"
+size = 8
+
+[strategy]
+kind = "surrogate"
+model = "ridge"
+acquisition = "target_center"
+k_model = [1]
+sigma_scaler = 1.0
+probability_epsilon = 1e-12
+
+# The optional [model] table uses the defaults described in the README.
+[execution]
+n_jobs = 10
+output_root = "../results/campaigns"
+save_predictions = false
