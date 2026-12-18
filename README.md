@@ -10,6 +10,12 @@ Two statistics are provided: cumulative number of hits and Vendi score
 
 Full documentation: [docs/USAGE.md](docs/USAGE.md).
 
+## Tested environment
+
+This project was tested on macOS 15.5, Apple M4 (ARM64), using zsh 5.9.
+The multi-line commands below use Unix shell syntax; on Windows PowerShell,
+enter them on one line or use PowerShell's backtick line continuation.
+
 ## Quick start
 
 Requires [uv](https://docs.astral.sh/uv/) (Python 3.13 is installed automatically if missing).
@@ -62,14 +68,13 @@ Statistics below are computed from `all/`. Older result folders remain readable.
 
 ### 4. Cumulative hits
 
-```sh
-EXP=$(ls -d results/campaigns/*/all | head -1)   # or set the path to your experiment's all/ folder
+Copy the path of the intended campaign's existing `all` folder and replace
+`<path-to-campaign-all-folder>` after `--results` with that path. Keep the
+quotes, especially if the path contains spaces. The folder should contain
+`sampled_global_indices` JSON files; do not create an empty `all` folder.
 
-uv run python campaign_cumulative_hits_stats.py \
-  --results "$EXP" \
-  --dataset data/processed/SurfPro_processed.csv \
-  --target-column pCMC --target-range 5 7 \
-  --output results/campaigns/ridge_cumulative_stats.csv
+```sh
+uv run python campaign_cumulative_hits_stats.py --results "<path-to-campaign-all-folder>" --dataset data/processed/SurfPro_processed.csv --target-column pCMC --target-range 5 7 --output results/campaigns/ridge_cumulative_stats.csv
 ```
 
 Columns: `iteration`, `mean_count`/`std_count` (hits found at each iteration),
@@ -77,14 +82,11 @@ Columns: `iteration`, `mean_count`/`std_count` (hits found at each iteration),
 
 ### 5. Vendi score of hits
 
+Copy the same campaign's `all` folder path after `--results`, replacing the
+placeholder and keeping the quotes:
+
 ```sh
-uv run python campaign_vendi_hits_stats.py \
-  --results "$EXP" \
-  --dataset data/processed/SurfPro_processed.csv \
-  --representations representations/SurfPro_processed_count_ecfp_r3_n2048.json \
-  --target-column pCMC --target-range 5 7 \
-  --smiles-column SMILES_canonical \
-  --output results/campaigns/ridge_vendi_hits_5-7.csv
+uv run python campaign_vendi_hits_stats.py --results "<path-to-campaign-all-folder>" --dataset data/processed/SurfPro_processed.csv --representations representations/SurfPro_processed_count_ecfp_r3_n2048.json --target-column pCMC --target-range 5 7 --smiles-column SMILES_canonical --output results/campaigns/ridge_vendi_hits_5-7.csv
 ```
 
 Columns: `iteration`, `mean`/`std` (Vendi score of the hits found up to that
