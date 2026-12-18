@@ -74,7 +74,12 @@ quotes, especially if the path contains spaces. The folder should contain
 `sampled_global_indices` JSON files; do not create an empty `all` folder.
 
 ```sh
-uv run python campaign_cumulative_hits_stats.py --results "<path-to-campaign-all-folder>" --dataset data/processed/SurfPro_processed.csv --target-column pCMC --target-range 5 7 --output results/campaigns/ridge_cumulative_stats.csv
+uv run python campaign_cumulative_hits_stats.py \
+  --results "<path-to-campaign-all-folder>" \
+  --dataset data/processed/SurfPro_processed.csv \
+  --target-column pCMC \
+  --target-range 5 7 \
+  --output results/campaigns/ridge_cumulative_stats.csv
 ```
 
 Columns: `iteration`, `mean_count`/`std_count` (hits found at each iteration),
@@ -86,7 +91,14 @@ Copy the same campaign's `all` folder path after `--results`, replacing the
 placeholder and keeping the quotes:
 
 ```sh
-uv run python campaign_vendi_hits_stats.py --results "<path-to-campaign-all-folder>" --dataset data/processed/SurfPro_processed.csv --representations representations/SurfPro_processed_count_ecfp_r3_n2048.json --target-column pCMC --target-range 5 7 --smiles-column SMILES_canonical --output results/campaigns/ridge_vendi_hits_5-7.csv
+uv run python campaign_vendi_hits_stats.py \
+  --results "<path-to-campaign-all-folder>" \
+  --dataset data/processed/SurfPro_processed.csv \
+  --representations representations/SurfPro_processed_count_ecfp_r3_n2048.json \
+  --target-column pCMC \
+  --target-range 5 7 \
+  --smiles-column SMILES_canonical \
+  --output results/campaigns/ridge_vendi_hits_5-7.csv
 ```
 
 Columns: `iteration`, `mean`/`std` (Vendi score of the hits found up to that
